@@ -1,3 +1,5 @@
+import 'package:fasta_deliveries_delivery/features/ride_module/ride_order/controllers/driver_ride_controller.dart';
+import 'package:fasta_deliveries_delivery/features/ride_module/ride_order/screens/driver_trip_screen.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
@@ -195,6 +197,14 @@ class NotificationHelper {
         }
       }
 
+      // Ride share: refresh the driver's requests and rides, and show the alert. The old
+      // action-by-action handling below drove placeholder screens and is skipped for rides.
+      if (message.data['type'] == 'ride_request') {
+        Get.find<DriverRideController>().refreshAll();
+        NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
+        return;
+      }
+
       if (message.data['action'] == "driver_new_ride_request" &&
           pusherDisconnected) {
         print(
@@ -369,6 +379,18 @@ class NotificationHelper {
     bool formSplash = false,
     String? userName,
   }) async {
+    // Ride share: a new request opens the request list; anything about a ride the driver
+    // has opens that trip.
+    if (data.notificationType == NotificationType.ride_request) {
+      final String? rideId = data.rideRequestId;
+      if (data.action == 'driver_new_ride_request' || rideId == null || rideId.isEmpty || rideId == 'null') {
+        _toRoute(formSplash, const DashboardScreen(pageIndex: 1));
+      } else {
+        _toRoute(formSplash, DriverTripScreen(rideId: rideId));
+      }
+      return;
+    }
+
     // if (data['action'] == "new_message") {
     //   Get.find<ChatController>().getConversation(data['type'], 1);
     //   _toRoute(formSplash, MessageScreen(channelId: data['type'], tripId: data['ride_request_id'], userName: userName ?? data['user_name']));
