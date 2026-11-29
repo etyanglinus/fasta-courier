@@ -35,7 +35,7 @@ get_changed_files.sh
 changed_files.zip
 pubspec.lock
 ios/Podfile.lock
-6ammart_deliveryman_build_app.sh
+fasta_deliveryman_build_app.sh
 Delivery Changes -  v3.8.zip
 git.sh
 new-api-responses.md
@@ -53,3 +53,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Build caches (machine-specific paths)
+android/app/.cxx/
+ios/build/

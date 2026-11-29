@@ -43,7 +43,7 @@ class DashboardScreenState extends State<DashboardScreen> {
   PageController? _pageController;
   int _pageIndex = 0;
   late List<Widget> _screens;
-  final _channel = const MethodChannel('com.sixamtech/app_retain');
+  final _channel = const MethodChannel('com.fasta.fasta_rides_driverapp/app_retain');
   late StreamSubscription _stream;
   DisbursementHelper disbursementHelper = DisbursementHelper();
   bool _canExit = false;
