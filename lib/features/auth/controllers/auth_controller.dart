@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_delivery/api/api_error_message.dart';
 import 'package:fasta_deliveries_delivery/util/app_mode_store.dart';
 import 'dart:async';
 import 'package:fasta_deliveries_delivery/api/api_client.dart';
@@ -108,7 +109,7 @@ class AuthController extends GetxController implements GetxService {
       await authServiceInterface.updateToken();
       responseModel = ResponseModel(true, 'successful');
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
     _isLoading = false;
     update();
