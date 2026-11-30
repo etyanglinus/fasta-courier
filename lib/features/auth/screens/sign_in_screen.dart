@@ -10,6 +10,10 @@ import 'package:fasta_deliveries_delivery/util/enums.dart';
 import 'package:fasta_deliveries_delivery/util/images.dart';
 import 'package:fasta_deliveries_delivery/util/styles.dart';
 import 'package:fasta_deliveries_delivery/common/widgets/custom_button_widget.dart';
+import 'package:fasta_deliveries_delivery/common/widgets/biometric_login_button.dart';
+import 'package:fasta_deliveries_delivery/helper/biometric_login_helper.dart';
+import 'package:fasta_deliveries_delivery/common/models/response_model.dart';
+import 'package:flutter/foundation.dart';
 import 'package:fasta_deliveries_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:fasta_deliveries_delivery/common/widgets/custom_text_field_widget.dart';
 import 'package:flutter/material.dart';
@@ -176,6 +180,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         context,
                       ),
                     ),
+                    BiometricLoginButton(onCredentials: _biometricLogin),
                     if (courierSignUp || driverSignUp) ...[
                       const SizedBox(height: Dimensions.paddingSizeSmall),
                       Text(
@@ -226,6 +231,21 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
+  /// Sign in with details unlocked by fingerprint / Face ID, through the same login as the form.
+  Future<void> _biometricLogin(BiometricCredentials credentials) async {
+    AuthController authController = Get.find<AuthController>();
+    ResponseModel status = await authController.login(credentials.identifier, credentials.password, 'auto');
+    if (status.isSuccess) {
+      await Get.find<ProfileController>().getProfile();
+      Get.offAllNamed(RouteHelper.getInitialRoute());
+    } else if (status.statusCode == 401) {
+      await BiometricLoginHelper.disable();
+      showCustomSnackBar('biometric_password_changed'.tr);
+    } else {
+      showCustomSnackBar(status.message);
+    }
+  }
+
   void _login(
     AuthController authController,
     TextEditingController phoneText,
@@ -267,6 +287,9 @@ class _SignInScreenState extends State<SignInScreen> {
             );
           } else {
             authController.clearUserNumberAndPassword();
+          }
+          if (!kIsWeb) {
+            await BiometricLoginHelper.offerAfterLogin(BiometricCredentials(identifier: numberWithCountryCode, password: password, countryDialCode: countryDialCode));
           }
           await Get.find<ProfileController>().getProfile();
           Get.offAllNamed(RouteHelper.getInitialRoute());

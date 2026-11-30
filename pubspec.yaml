@@ -12,6 +12,9 @@ dependencies:
 
   cupertino_icons: ^1.0.8
   get: ^4.7.3
+  # Sign in with fingerprint / Face ID (lib/helper/biometric_login_helper.dart)
+  local_auth: ^2.3.0
+  flutter_secure_storage: ^10.0.0
   shared_preferences: ^2.5.4
   connectivity_plus: ^7.0.0
   firebase_core: ^4.3.0

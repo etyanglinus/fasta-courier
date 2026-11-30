@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_delivery/api/api_error_message.dart';
 import 'dart:async';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -36,7 +37,7 @@ class ForgotPasswordRepository implements ForgotPasswordRepositoryInterface {
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.apiMessage);
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
     return responseModel;
   }
@@ -53,7 +54,7 @@ class ForgotPasswordRepository implements ForgotPasswordRepositoryInterface {
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.apiMessage);
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
     return responseModel;
   }
@@ -68,7 +69,7 @@ class ForgotPasswordRepository implements ForgotPasswordRepositoryInterface {
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.apiMessage);
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
     return responseModel;
   }
@@ -89,7 +90,7 @@ class ForgotPasswordRepository implements ForgotPasswordRepositoryInterface {
     if (response.statusCode == 200) {
       return ResponseModel(true, response.apiMessage);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
@@ -112,7 +113,7 @@ class ForgotPasswordRepository implements ForgotPasswordRepositoryInterface {
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.apiMessage);
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
     return responseModel;
   }
